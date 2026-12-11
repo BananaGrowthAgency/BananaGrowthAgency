@@ -1,5 +1,6 @@
+import { Clients } from "@/components/landing/clients";
 import Image from "next/image";
-import { AUDIT_PARC_URL } from "@/lib/site";
+import { AUDIT_PARC_URL, CLIENTS_PARCS } from "@/lib/site";
 import { Navbar } from "@/components/landing/navbar";
 import { Footer } from "@/components/landing/footer";
 import { Contact } from "@/components/landing/contact";
@@ -294,6 +295,7 @@ export function ParcLanding({
       <Navbar />
       <main lang={locale}>
         <ParcHero t={t} locale={locale} />
+        <Clients locale={locale} logos={CLIENTS_PARCS} />
         <ParcProblem t={t} />
         <ParcMission t={t} locale={locale} />
         <ParcServices t={t} />

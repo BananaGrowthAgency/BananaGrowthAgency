@@ -130,6 +130,18 @@ export const CLIENTS = [
   { name: "M6 Publicité", file: "m6" },
 ] as const;
 
+/** Clients parcs de loisirs : bandeau des pages parc (uniquement des parcs). */
+export const CLIENTS_PARCS = [
+  { name: "OnlyKart", file: "onlykart" },
+  { name: "Prison Island", file: "prison-island" },
+  { name: "Fun Space", file: "funspace" },
+  { name: "Ludykid", file: "ludykid" },
+  { name: "Laser Karting", file: "laser-karting" },
+  { name: "Classic Racing School", file: "karting-club" },
+  { name: "Nikito", file: "nikito" },
+  { name: "O'Scarlett", file: "oscarlett" },
+] as const;
+
 export const PROBLEM = {
   title: "Vous stagnez dans votre croissance ?",
   intro:

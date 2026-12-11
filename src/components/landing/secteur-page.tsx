@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AUDIT_PARC_URL, PARC, PARC_HREF } from "@/lib/site";
+import { AUDIT_PARC_URL, CLIENTS_PARCS, PARC, PARC_HREF } from "@/lib/site";
+import { Clients } from "@/components/landing/clients";
 import { PARC_ES } from "@/lib/parc-es";
 import type { ParcContenu } from "@/components/landing/parc-landing";
 import type { Outil } from "@/lib/outils";
@@ -551,6 +552,7 @@ export function SecteurPage({
       <Navbar />
       <main>
         <Hero {...ctx} />
+        <Clients locale={locale} logos={CLIENTS_PARCS} />
         <ProblemeMission {...ctx} />
         <Demande {...ctx} />
         <Publics {...ctx} />

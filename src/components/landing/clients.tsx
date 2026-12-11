@@ -7,15 +7,27 @@ const TEXTES = {
   es: { eyebrow: "Confían en nosotros" },
 } as const;
 
-export function Clients({ locale = "fr" }: { locale?: Locale }) {
-  const row = [...CLIENTS, ...CLIENTS];
+type Logo = { readonly name: string; readonly file: string };
+
+export function Clients({
+  locale = "fr",
+  logos = CLIENTS,
+}: {
+  locale?: Locale;
+  logos?: readonly Logo[];
+}) {
+  // L'animation défile de -50 % : chaque moitié doit dépasser la largeur de
+  // l'écran, donc on répète les listes courtes (pages parc) avant de doubler.
+  const repeat = Math.max(1, Math.ceil(16 / logos.length));
+  const half = Array.from({ length: repeat }, () => logos).flat();
+  const row = [...half, ...half];
   return (
     <section className="border-y border-white/10 py-10">
       <p className="mb-8 text-center text-sm uppercase tracking-[0.2em] md:text-base text-pink">
         {TEXTES[locale].eyebrow}
       </p>
       <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        <div className="flex w-max animate-marquee items-center gap-14 pr-14 hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-marquee items-center gap-14 pr-14">
           {row.map((c, i) => {
             const overlayStyle = {
               ["--logo-mask" as string]: `url(/canva/clients/${c.file}.png)`,
