@@ -7,6 +7,15 @@ import { hreflang, lien, type Locale } from "@/lib/i18n";
 const SUFFIXE_TITRE = " | Banana Growth";
 const TITRE_MAX = 62;
 
+/** Image de partage (src/app/opengraph-image.png). À reprendre dans chaque
+ *  `openGraph` redéfini par une page : sinon Next la perd en route. */
+export const OG_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "Banana Growth Agency : l'agence growth qui vitamine votre croissance.",
+};
+
 /**
  * Titre complet envoyé à Google : le titre de la page, suivi de la marque si
  * l'ensemble tient dans ~62 caractères (au-delà, Google coupe). Un titre long
@@ -60,6 +69,7 @@ export function pageMetadata({
       type: "website",
       locale: locale === "es" ? "es_ES" : "fr_FR",
       siteName: "Banana Growth Agency",
+      images: [OG_IMAGE],
     },
   };
 }

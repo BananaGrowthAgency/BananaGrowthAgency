@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { titrePage } from "@/lib/metadata";
+import { OG_IMAGE, titrePage } from "@/lib/metadata";
 import { PARC_HREF, PARC_ES_HREF } from "@/lib/site";
 import { PARC_ES } from "@/lib/parc-es";
 import { ParcLanding } from "@/components/landing/parc-landing";
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: "Banana Growth Agency",
+    images: [OG_IMAGE],
   },
 };
 
