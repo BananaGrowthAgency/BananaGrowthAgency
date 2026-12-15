@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { NAV_FOOTER, FOOTER_TAGLINE, FOOTER_PRODUCT, PARC_HREF, navEs } from "@/lib/site";
+import { NAV_FOOTER, FOOTER_TAGLINE, FOOTER_PRODUCT, FOOTER_VIGILE, PARC_HREF, navEs } from "@/lib/site";
 import { cheminSecteur, secteursParFamille } from "@/lib/secteurs";
 import { secteursParFamilleEs } from "@/lib/es/secteurs";
 import { lien, type Locale } from "@/lib/i18n";
@@ -176,6 +176,17 @@ export function Footer({ locale = "fr" }: { locale?: Locale } = {}) {
             {FOOTER_PRODUCT.name}
           </Link>
           , {t.produit}
+        </p>
+        <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-foreground/45">
+          <Link
+            href={locale === "es" ? FOOTER_VIGILE.hrefEs : FOOTER_VIGILE.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-foreground/75 underline decoration-pink/40 underline-offset-4 transition-colors hover:text-pink hover:decoration-pink"
+          >
+            {FOOTER_VIGILE.name}
+          </Link>
+          , {locale === "es" ? FOOTER_VIGILE.textEs : FOOTER_VIGILE.text}
         </p>
         <p className="mt-4 text-xs text-foreground/35">
           © {new Date().getFullYear()} Banana Growth Agency. {t.droits}

@@ -380,6 +380,15 @@ export const FOOTER_PRODUCT = {
   text: "la plateforme pour trouver des influenceurs et créateurs de contenus proche de votre établissement.",
 };
 
+/** Second outil gratuit en pied de page : maillage vers Vigile (indexé depuis le 15/12/2026). */
+export const FOOTER_VIGILE = {
+  name: "Vigile",
+  href: "https://vigile.banana-growth.agency/",
+  hrefEs: "https://vigile.banana-growth.agency/en",
+  text: "les alertes locales gratuites pour les parcs de loisirs : grèves, météo, événements, concurrents.",
+  textEs: "alertas locales gratuitas para negocios de ocio: huelgas, meteorología, eventos, competencia.",
+};
+
 /* ─────────────────────────────────────────────────────────────
    Landing dédiée : parcs de loisirs indoor & outdoor
    ───────────────────────────────────────────────────────────── */
