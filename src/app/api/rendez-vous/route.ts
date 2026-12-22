@@ -150,6 +150,7 @@ export async function POST(request: Request) {
       ].join("\n"),
       page: clip(body.page, 200) || type.path,
       utm: body.utm,
+      visitor: body.visitor,
       // Le CRM programme l'email de suivi personnel de Ben (30 min après la réservation).
       followUp: {
         kind: type.key,

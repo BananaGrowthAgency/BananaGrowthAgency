@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, LegalSection } from "@/components/landing/legal-page";
+import { ModifierSuivi } from "@/components/suivi";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -99,6 +100,23 @@ export default function PoliticaPrivacidadPage() {
           El sitio utiliza cookies para mejorar la experiencia de usuario, realizar
           análisis estadísticos, administrar el sitio, prevenir el fraude y
           personalizar el contenido.
+        </p>
+      </LegalSection>
+
+      <LegalSection heading="Seguimiento de tu visita">
+        <p>
+          Solo con tu consentimiento, registramos las páginas consultadas, el
+          tiempo de lectura y los clics de contacto. Si llegas desde uno de
+          nuestros emails, rellenas un formulario o reservas una cita, esta
+          información se vincula a tus datos de contacto en nuestra herramienta
+          comercial. Se elimina 13 meses después de tu última visita. Puedes
+          cambiar de opinión en cualquier momento:{" "}
+          <ModifierSuivi locale="es" />.
+        </p>
+        <p>
+          Si te enviamos una propuesta en línea, se nos avisa de la fecha en que
+          se abre, sin guardar nada en tu dispositivo. Las páginas leídas y el
+          tiempo dedicado solo se registran con tu consentimiento.
         </p>
       </LegalSection>
 

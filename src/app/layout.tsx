@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/site";
 import Script from "next/script";
 import { Inter, Bebas_Neue, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Suivi } from "@/components/suivi";
 
 const GTM_ID = "GTM-5PJDZ8HW";
 
@@ -57,6 +58,13 @@ export default function RootLayout({
               "if(/^\\/es(\\/|$)/.test(location.pathname))document.documentElement.lang='es'",
           }}
         />
+        {/* Email suivi d'origine (?bga=) : gardé en mémoire et retiré de l'adresse avant que GTM la lise. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var u=new URL(location.href),b=u.searchParams.get('bga');if(b){window.__bgaEmail=b;u.searchParams.delete('bga');history.replaceState(history.state,'',u)}}catch(e){}})()",
+          }}
+        />
         {/* Google Tag Manager */}
         <Script id="gtm-script" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -79,6 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         {children}
+        <Suivi />
         {/* Bandeau « Accéder à nos replays » (webinaire Qweekle × Banana). */}
         <Script
           id="bandeau-webinaire"

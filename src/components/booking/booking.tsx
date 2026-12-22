@@ -6,6 +6,7 @@ import { ArrowLeft, CalendarDays, ChevronLeft, ChevronRight, Clock, Globe, Loade
 import type { BookingType } from "@/lib/booking/config";
 import { lien, type Locale } from "@/lib/i18n";
 import { readUtm } from "@/lib/utm";
+import { visitorId } from "@/lib/suivi";
 import { cn } from "@/lib/utils";
 
 /* Prise de rendez-vous maison (remplace Calendly) : calendrier des jours ouverts,
@@ -206,6 +207,7 @@ export function Booking({ type, locale = "fr" }: { type: BookingType; locale?: L
       elapsedMs: Math.round(e.timeStamp - formStartedAt.current),
       page: window.location.pathname,
       utm: readUtm(),
+      visitor: visitorId(),
       locale,
     };
     for (const q of type.questions) payload[q.name] = form.get(q.name);

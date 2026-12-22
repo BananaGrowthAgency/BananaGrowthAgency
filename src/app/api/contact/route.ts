@@ -74,6 +74,7 @@ export async function POST(request: Request) {
       message: body.message,
       page: body.page,
       utm: body.utm,
+      visitor: body.visitor,
       botSuspect,
     }),
   }).catch((e: unknown) => {

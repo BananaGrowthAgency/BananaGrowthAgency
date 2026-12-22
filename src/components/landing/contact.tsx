@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { readUtm } from "@/lib/utm";
+import { visitorId } from "@/lib/suivi";
 import { lien } from "@/lib/i18n";
 
 /* Formulaire de contact maison (remplace Elfsight) : /api/contact range le lead
@@ -93,6 +94,7 @@ export function Contact({ locale = "fr" }: { locale?: ContactLocale } = {}) {
           elapsedMs: Math.round(performance.now() - startedAt.current),
           page: window.location.pathname,
           utm: readUtm(),
+          visitor: visitorId(),
         }),
       });
       if (!res.ok) {
