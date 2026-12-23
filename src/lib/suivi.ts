@@ -1,5 +1,5 @@
-/* Suivi en direct (CRM) : rien n'est créé ni envoyé tant que le visiteur n'a pas accepté.
-   Navigateur uniquement. */
+/* Suivi en direct (CRM) : actif dès l'arrivée, sans bandeau (décision de Benjamin, 23/12/2026).
+   Un visiteur peut s'y opposer depuis la politique de confidentialité. Navigateur uniquement. */
 
 import { readUtm } from "@/lib/utm";
 
@@ -10,35 +10,33 @@ export const CHOICE_EVENT = "bga-suivi-choix";
 
 type SuiviWindow = Window & { __bgaEmail?: string };
 
-export function readChoice(): "oui" | "non" | null {
+/** "non" seulement si le visiteur s'est opposé, ou si ce navigateur est à l'équipe. */
+export function readChoice(): "oui" | "non" {
   try {
-    if (localStorage.getItem(MOI)) return "non";
-    const v = localStorage.getItem(CHOICE);
-    return v === "oui" || v === "non" ? v : null;
+    return localStorage.getItem(MOI) || localStorage.getItem(CHOICE) === "non" ? "non" : "oui";
   } catch {
-    return "non"; // stockage bloqué : on ne suit pas, on ne redemande pas
+    return "non"; // stockage bloqué : pas d'identifiant possible
   }
 }
 
-/** null = redemander. Refuser ou redemander efface l'identifiant. */
-export function writeChoice(choice: "oui" | "non" | null) {
+/** S'opposer efface l'identifiant. */
+export function writeChoice(choice: "oui" | "non") {
   try {
-    if (choice) localStorage.setItem(CHOICE, choice);
-    else localStorage.removeItem(CHOICE);
-    if (choice === "oui") {
-      if (!localStorage.getItem(VISITOR)) localStorage.setItem(VISITOR, crypto.randomUUID());
-    } else localStorage.removeItem(VISITOR);
+    localStorage.setItem(CHOICE, choice);
+    if (choice === "non") localStorage.removeItem(VISITOR);
   } catch {
     /* stockage indisponible */
   }
   window.dispatchEvent(new Event(CHOICE_EVENT));
 }
 
-/** Identifiant du visiteur, seulement s'il a accepté. */
+/** Identifiant du visiteur, créé à la première visite, sauf opposition. */
 export function visitorId(): string | undefined {
   if (readChoice() !== "oui") return undefined;
   try {
-    return localStorage.getItem(VISITOR) ?? undefined;
+    let id = localStorage.getItem(VISITOR);
+    if (!id) localStorage.setItem(VISITOR, (id = crypto.randomUUID()));
+    return id;
   } catch {
     return undefined;
   }

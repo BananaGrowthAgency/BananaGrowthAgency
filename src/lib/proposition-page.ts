@@ -51,26 +51,19 @@ const APRES_CSS = `
 }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
 
-.pz-fin, .pz-bandeau, .pz-moi { font: 400 15px/1.5 'Inter', Arial, sans-serif; color: #c9c4d6; }
+.pz-fin, .pz-moi { font: 400 15px/1.5 'Inter', Arial, sans-serif; color: #c9c4d6; }
 .pz-fin { padding: 48px 24px 64px; text-align: center; border-top: 1px solid #2a2140; }
 .pz-fin a.pz-cta { display: inline-block; padding: 14px 28px; border-radius: 999px; background: linear-gradient(100deg, #ffd21e, #ff7a18, #ff2e9a); color: #14100a; font-weight: 700; text-decoration: none; }
 .pz-fin small { display: block; max-width: 560px; margin: 28px auto 0; font-size: 13px; color: #9a93ab; }
 .pz-fin small a, .pz-fin small button { color: inherit; text-decoration: underline; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-.pz-bandeau { position: fixed; left: 16px; bottom: 16px; z-index: 10; max-width: 380px; padding: 16px; border-radius: 16px; background: #0b0810; border: 1px solid rgba(255,255,255,.15); box-shadow: 0 20px 50px rgba(0,0,0,.6); }
-.pz-bandeau strong { color: #f6f4fb; }
-.pz-bandeau div { display: flex; gap: 8px; margin-top: 12px; }
-.pz-bandeau div button { flex: 1; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: none; color: #f6f4fb; font: 600 14px 'Inter', Arial, sans-serif; cursor: pointer; }
-.pz-bandeau div button:hover { border-color: #ff2e9a; }
-.pz-bandeau a { color: inherit; }
 .pz-moi { position: fixed; right: 16px; bottom: 16px; z-index: 10; padding: 8px 14px; border-radius: 999px; background: #0b0810; border: 1px solid #104a5c; font-size: 13px; }
 [hidden] { display: none !important; }
-@media (max-width: 820px) { .pz-bandeau { right: 16px; max-width: none; } }
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   section { width: 1920px; height: 1080px; zoom: 1; break-after: page; }
   .rise { animation: none; }
-  .pz-fin, .pz-bandeau, .pz-moi { display: none; }
+  .pz-fin, .pz-moi { display: none; }
 }
 `;
 
@@ -90,7 +83,13 @@ const SCRIPT = String.raw`
   if (get('bga-moi') === '1') { document.querySelector('.pz-moi').hidden = false; return; }
 
   var view = crypto.randomUUID(), times = {}, last = Date.now(), current = sections[0].id;
-  var banner = document.querySelector('.pz-bandeau');
+
+  // Actif d'office, sauf si le lecteur s'y est opposé ou si le stockage est bloqué.
+  function suivi() {
+    if (get('bga-suivi') === 'non') return false;
+    if (!get('bga-visiteur')) set('bga-visiteur', crypto.randomUUID());
+    return Boolean(get('bga-visiteur'));
+  }
 
   function visible() {
     var best = 0, id = current;
@@ -102,8 +101,8 @@ const SCRIPT = String.raw`
   }
   function send() {
     var body = { kind: 'proposition', token: root.dataset.jeton, view: view };
-    // Sans accord : la seule ouverture, rien sur le lecteur ni sur sa lecture.
-    if (get('bga-suivi') === 'oui' && get('bga-visiteur')) {
+    // Après opposition : la seule ouverture, rien sur le lecteur ni sur sa lecture.
+    if (suivi()) {
       body.visitor = get('bga-visiteur'); body.current = current; body.slides = {};
       for (var k in times) body.slides[k] = Math.round(times[k]);
     }
@@ -120,22 +119,19 @@ const SCRIPT = String.raw`
     ticks++;
     var now = visible(), moved = now !== current;
     current = now;
-    if (get('bga-suivi') === 'oui') times[current] = (times[current] || 0) + 1;
+    if (suivi()) times[current] = (times[current] || 0) + 1;
     if (!opened) { if (ticks >= 2) { sentAt = ticks; send(); } }
-    else if (get('bga-suivi') === 'oui' && (ticks - sentAt >= 15 || (moved && ticks - sentAt >= 4))) { sentAt = ticks; send(); }
+    else if (suivi() && (ticks - sentAt >= 15 || (moved && ticks - sentAt >= 4))) { sentAt = ticks; send(); }
   }, 1000);
-  document.addEventListener('visibilitychange', function () { if (document.hidden && opened && get('bga-suivi') === 'oui') send(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && opened && suivi()) send(); });
 
-  function choose(v) {
-    set('bga-suivi', v);
-    if (v === 'oui') { if (!get('bga-visiteur')) set('bga-visiteur', crypto.randomUUID()); send(); }
-    else { set('bga-visiteur', null); times = {}; }
-    banner.hidden = v !== null;
-  }
-  banner.hidden = get('bga-suivi') !== null;
-  document.querySelector('[data-oui]').onclick = function () { choose('oui'); };
-  document.querySelector('[data-non]').onclick = function () { choose('non'); };
-  document.querySelector('[data-choix]').onclick = function () { choose(null); };
+  var bouton = document.querySelector('[data-choix]');
+  function libelle() { bouton.textContent = suivi() ? 'Ne pas suivre ma lecture' : 'Suivi désactivé. Le réactiver'; }
+  bouton.onclick = function () {
+    if (suivi()) { set('bga-suivi', 'non'); set('bga-visiteur', null); times = {}; } else set('bga-suivi', 'oui');
+    libelle();
+  };
+  libelle();
 })();
 `;
 
@@ -150,13 +146,8 @@ export function pageProposition(p: Proposition, jeton: string, nonce: string) {
 <main>${p.slides.map((s) => s.html).join("\n")}</main>
 <footer class="pz-fin">
 <a class="pz-cta" href="/rendez-vous">En parler de vive voix</a>
-<small>Page privée, préparée pour vous. Nous sommes prévenus de son ouverture ; le détail de votre lecture n’est suivi qu’avec votre accord. <a href="/politique-de-confidentialite">Confidentialité</a> · <button type="button" data-choix>Modifier mon choix</button></small>
+<small>Page privée, préparée pour vous. Nous sommes prévenus de son ouverture, des pages lues et du temps passé. <a href="/politique-de-confidentialite">Confidentialité</a> · <button type="button" data-choix>Ne pas suivre ma lecture</button></small>
 </footer>
-<aside class="pz-bandeau" aria-label="Suivi de votre lecture" hidden>
-<strong>On suit votre lecture ?</strong><br>
-Si vous acceptez, nous voyons les pages de cette proposition et du site que vous consultez, et le temps passé. Nous les relions à vos coordonnées pour mieux vous répondre. <a href="/politique-de-confidentialite">En savoir plus</a>
-<div><button type="button" data-non>Refuser</button><button type="button" data-oui>Accepter</button></div>
-</aside>
 <div class="pz-moi" hidden>Aperçu : tes visites ne sont pas comptées</div>
 <script nonce="${nonce}">${SCRIPT}</script>
 </body></html>`;

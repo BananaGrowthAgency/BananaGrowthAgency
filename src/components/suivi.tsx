@@ -1,35 +1,16 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CHOICE_EVENT, readChoice, sendSuivi, writeChoice } from "@/lib/suivi";
 
-/* Suivi en direct dans le CRM : bandeau de choix, puis pages vues, temps actif et clics importants. */
+/* Suivi en direct dans le CRM : pages vues, temps actif et clics importants. Aucun bandeau. */
 
 const BEAT_MS = 20_000;
 
 const TEXTES = {
-  fr: {
-    titre: "On suit votre visite ?",
-    texte:
-      "Si vous acceptez, nous enregistrons les pages que vous consultez. Si vous venez d'un de nos emails ou nous écrivez, nous les relions à vos coordonnées pour mieux vous répondre.",
-    oui: "Accepter",
-    non: "Refuser",
-    plus: "En savoir plus",
-    lien: "/politique-de-confidentialite",
-    modifier: "Modifier mon choix",
-  },
-  es: {
-    titre: "¿Seguimos tu visita?",
-    texte:
-      "Si aceptas, registramos las páginas que consultas. Si llegas desde uno de nuestros emails o nos escribes, las vinculamos a tus datos de contacto para responderte mejor.",
-    oui: "Aceptar",
-    non: "Rechazar",
-    plus: "Más información",
-    lien: "/es/politica-de-privacidad",
-    modifier: "Cambiar mi elección",
-  },
+  fr: { arreter: "Ne pas suivre ma visite", reprendre: "Suivi désactivé. Le réactiver" },
+  es: { arreter: "No seguir mi visita", reprendre: "Seguimiento desactivado. Reactivarlo" },
 } as const;
 
 function subscribe(cb: () => void) {
@@ -56,9 +37,8 @@ function clickLabel(target: EventTarget | null): string | null {
 
 export function Suivi() {
   const pathname = usePathname();
-  // Rendu serveur : « non », pour ne jamais afficher le bandeau avant de connaître le choix.
+  // Rendu serveur : « non », le suivi démarre une fois le choix du navigateur lu.
   const choice = useSyncExternalStore(subscribe, readChoice, () => "non" as const);
-  const t = TEXTES[/^\/es(\/|$)/.test(pathname) ? "es" : "fr"];
 
   useEffect(() => {
     if (choice !== "oui") return;
@@ -94,38 +74,19 @@ export function Suivi() {
     };
   }, [choice, pathname]);
 
-  if (choice !== null) return null;
-  const bouton =
-    "flex-1 rounded-full border border-white/25 px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-pink/80 hover:bg-pink/10";
-  return (
-    <section
-      aria-label={t.titre}
-      className="fixed inset-x-3 bottom-3 z-[60] rounded-2xl border border-white/15 bg-ink-soft p-4 shadow-2xl sm:right-auto sm:left-4 sm:max-w-sm"
-    >
-      <p className="font-semibold text-foreground">{t.titre}</p>
-      <p className="mt-1.5 text-sm text-foreground/70">
-        {t.texte}{" "}
-        <Link href={t.lien} className="underline underline-offset-2 hover:text-foreground">
-          {t.plus}
-        </Link>
-      </p>
-      <div className="mt-3 flex gap-2">
-        <button type="button" onClick={() => writeChoice("non")} className={bouton}>
-          {t.non}
-        </button>
-        <button type="button" onClick={() => writeChoice("oui")} className={bouton}>
-          {t.oui}
-        </button>
-      </div>
-    </section>
-  );
+  return null;
 }
 
-/** Dans la politique de confidentialité : réaffiche le bandeau et efface l'identifiant. */
+/** Dans la politique de confidentialité : s'opposer au suivi, ou le réactiver. */
 export function ModifierSuivi({ locale = "fr" }: { locale?: "fr" | "es" }) {
+  const choice = useSyncExternalStore(subscribe, readChoice, () => "oui" as const);
   return (
-    <button type="button" onClick={() => writeChoice(null)} className="text-pink underline underline-offset-2 hover:text-pink/80">
-      {TEXTES[locale].modifier}
+    <button
+      type="button"
+      onClick={() => writeChoice(choice === "oui" ? "non" : "oui")}
+      className="text-pink underline underline-offset-2 hover:text-pink/80"
+    >
+      {TEXTES[locale][choice === "oui" ? "arreter" : "reprendre"]}
     </button>
   );
 }

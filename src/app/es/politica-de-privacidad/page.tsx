@@ -105,18 +105,18 @@ export default function PoliticaPrivacidadPage() {
 
       <LegalSection heading="Seguimiento de tu visita">
         <p>
-          Solo con tu consentimiento, registramos las páginas consultadas, el
+          Registramos las páginas consultadas, el
           tiempo de lectura y los clics de contacto. Si llegas desde uno de
           nuestros emails, rellenas un formulario o reservas una cita, esta
           información se vincula a tus datos de contacto en nuestra herramienta
           comercial. Se elimina 13 meses después de tu última visita. Puedes
-          cambiar de opinión en cualquier momento:{" "}
+          oponerte en cualquier momento:{" "}
           <ModifierSuivi locale="es" />.
         </p>
         <p>
-          Si te enviamos una propuesta en línea, se nos avisa de la fecha en que
-          se abre, sin guardar nada en tu dispositivo. Las páginas leídas y el
-          tiempo dedicado solo se registran con tu consentimiento.
+          Si te enviamos una propuesta en línea, se nos avisa de su
+          apertura, de las páginas leídas y del tiempo dedicado. El botón de
+          arriba y el que hay al final de la propuesta detienen este seguimiento.
         </p>
       </LegalSection>
 

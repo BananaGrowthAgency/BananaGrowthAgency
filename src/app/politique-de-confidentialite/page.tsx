@@ -106,18 +106,18 @@ export default function PolitiqueConfidentialitePage() {
 
       <LegalSection heading="Suivi de votre visite">
         <p>
-          Avec votre accord uniquement, nous enregistrons les pages consultées,
+          Nous enregistrons les pages consultées,
           le temps passé et les clics de contact. Si vous venez d&apos;un de nos
           emails, remplissez un formulaire ou réservez un rendez-vous, ces
           informations sont reliées à vos coordonnées dans notre outil de suivi
           commercial. Elles sont supprimées 13 mois après votre dernière visite.
-          Vous pouvez changer d&apos;avis à tout moment :{" "}
+          Vous pouvez vous y opposer à tout moment :{" "}
           <ModifierSuivi />.
         </p>
         <p>
           Si nous vous envoyons une proposition en ligne, nous sommes prévenus
-          de la date de son ouverture, sans rien enregistrer sur votre appareil.
-          Les pages lues et le temps passé ne sont suivis qu&apos;avec votre accord.
+          de son ouverture, des pages lues et du temps passé. Le bouton ci-dessus
+          et celui en bas de la proposition arrêtent ce suivi.
         </p>
       </LegalSection>
     </LegalPage>
