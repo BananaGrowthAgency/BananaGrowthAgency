@@ -33,10 +33,12 @@ function LangSwitch({ es, href }: { es: boolean; href: string }) {
   );
 }
 
-export function Navbar() {
+/** `chemin` remplace l'adresse réelle (page 404, dont l'adresse n'existe pas). */
+export function Navbar({ chemin }: { chemin?: string } = {}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
+  const adresse = usePathname();
+  const pathname = chemin ?? adresse;
   const liens = navPour(pathname);
   const es = localeDe(pathname) === "es";
   const cta = es
