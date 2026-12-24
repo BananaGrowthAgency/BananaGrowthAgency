@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Inter, Bebas_Neue, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Suivi } from "@/components/suivi";
+import { PopupVoeux } from "@/components/popup-voeux";
 
 const GTM_ID = "GTM-5PJDZ8HW";
 
@@ -88,6 +89,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager (noscript) */}
         {children}
         <Suivi />
+        <PopupVoeux />
         {/* Bandeau « Accéder à nos replays » (webinaire Qweekle × Banana). */}
         <Script
           id="bandeau-webinaire"
