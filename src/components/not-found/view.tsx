@@ -129,7 +129,15 @@ export function NotFoundView() {
               <strong className="font-semibold text-foreground">{t.bravo}</strong> {t.texte}
             </p>
             <h1 className={cn(TITRE, "mt-6")}>
-              <span className="block text-[clamp(1.7rem,min(4.5vw,6svh),3.2rem)] leading-none">{t.voici}</span>{" "}
+              {/* En espagnol, l'accent de « PLÁTANO » dépasse : il lui faut de l'air. */}
+              <span
+                className={cn(
+                  "block text-[clamp(1.7rem,min(4.5vw,6svh),3.2rem)] leading-none",
+                  langue === "es" && "mb-[0.4em]",
+                )}
+              >
+                {t.voici}
+              </span>{" "}
               <span className="text-spectrum text-[clamp(4.2rem,min(12vw,16svh),8.5rem)] leading-none">{t.bananes}</span>
             </h1>
             <BananeNeon langue={langue} />
