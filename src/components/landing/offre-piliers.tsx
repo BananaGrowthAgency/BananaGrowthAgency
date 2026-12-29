@@ -108,15 +108,15 @@ export function OffrePiliers({
   return (
     <section id="approche" className="relative px-4 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-4xl text-center">
           <span className="text-base uppercase tracking-[0.2em] text-pink/80 md:text-xl">
             {t.eyebrow}
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+          <h2 className="mt-3 text-balance font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
             {t.titre[0]}{" "}
             <span className="text-spectrum">{t.titre[1]}</span>
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-foreground/65 md:text-lg">
+          <p className="mt-5 text-lg leading-relaxed text-foreground/70 md:text-xl">
             {t.intro(votre)}
           </p>
         </Reveal>
@@ -132,18 +132,18 @@ export function OffrePiliers({
                     className="h-16 w-16 object-contain md:h-20 md:w-20"
                   />
                   <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-pink/80">
+                    <p className="text-sm uppercase tracking-[0.2em] md:text-base text-pink/80">
                       {p.num} · {p.nom}
                     </p>
-                    <h3 className="mt-1 font-display text-2xl font-bold text-foreground md:text-3xl">
+                    <h3 className="mt-1 font-display text-3xl font-bold text-foreground md:text-4xl">
                       {p.titre}
                     </h3>
                   </div>
                 </div>
                 <ul className="relative mt-6 space-y-3">
                   {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 text-base text-foreground/70">
-                      <Check className="mt-1 h-4 w-4 flex-none text-pink" />
+                    <li key={pt} className="flex items-start gap-3 text-lg text-foreground/75 md:text-xl">
+                      <Check className="mt-1.5 h-5 w-5 flex-none text-pink" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -154,7 +154,7 @@ export function OffrePiliers({
         </div>
 
         <Reveal delay={0.1}>
-          <p className="mx-auto mt-8 max-w-2xl text-center font-display text-xl font-bold tracking-tight text-foreground md:text-2xl">
+          <p className="mx-auto mt-8 max-w-4xl text-balance text-center font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
             {t.resultat}
           </p>
         </Reveal>
@@ -167,13 +167,13 @@ export function OffrePiliers({
               className="h-14 w-14 flex-none object-contain"
             />
             <div className="flex-1">
-              <h3 className="font-display text-2xl font-bold text-foreground">
+              <h3 className="font-display text-2xl font-bold text-foreground md:text-3xl">
                 {t.seul}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-foreground/60 md:text-base">
+              <p className="mt-2 text-base leading-relaxed text-foreground/70 md:text-lg">
                 {t.seulTexte}
               </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.15em] text-pink/70">
+              <p className="mt-2 text-sm uppercase tracking-[0.15em] text-pink/70">
                 {t.forfait}
               </p>
             </div>

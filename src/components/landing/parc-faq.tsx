@@ -48,12 +48,12 @@ export function ParcFaq({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-5xl">
         <Reveal className="mb-12 text-center">
           <span className="text-base uppercase tracking-[0.2em] md:text-xl text-pink/80">
             FAQ
           </span>
-          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
             {title} <span className="text-spectrum">{highlight}</span>
           </h2>
         </Reveal>
@@ -78,7 +78,7 @@ export function ParcFaq({
                       aria-controls={id}
                       className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left md:px-6 md:py-5"
                     >
-                      <span className="font-display text-lg font-bold tracking-tight text-foreground md:text-xl">
+                      <span className="font-display text-xl font-bold tracking-tight text-foreground md:text-3xl">
                         {item.q}
                       </span>
                       <span
@@ -104,7 +104,7 @@ export function ParcFaq({
                     )}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-5 pb-5 text-base leading-relaxed text-foreground/65 md:px-6 md:pb-6">
+                      <p className="px-5 pb-5 text-lg leading-relaxed text-foreground/70 md:text-xl md:px-6 md:pb-6">
                         {item.a}
                       </p>
                     </div>

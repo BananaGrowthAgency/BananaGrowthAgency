@@ -134,16 +134,18 @@ function ParcProblem({ t }: { t: ParcContenu }) {
             <span className="text-spectrum">{t.problem.punch}</span>
           </p>
         </Reveal>
+      </div>
 
-        <div className="mx-auto mt-14 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="mx-auto max-w-5xl text-center">
+        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {t.stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08} className="h-full">
               <div className="glass flex h-full flex-col items-center justify-center rounded-2xl border border-white/10 px-4 py-6">
                 <CountUp
                   value={s.value}
-                  className="font-display text-2xl font-bold text-spectrum md:text-3xl"
+                  className="font-display text-3xl font-bold text-spectrum md:text-5xl"
                 />
-                <p className="mt-1.5 text-xs leading-tight text-foreground/55 md:text-sm">
+                <p className="mt-2 text-balance text-base leading-snug text-foreground/65 md:text-lg">
                   {s.label}
                 </p>
               </div>

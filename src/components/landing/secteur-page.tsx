@@ -240,15 +240,15 @@ function ProblemeMission({ s, t, P, locale }: Ctx) {
           </div>
         </Reveal>
 
-        <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3">
           {P.stats.map((st, i) => (
             <Reveal key={st.label} delay={i * 0.08} className="h-full">
               <div className="glass flex h-full flex-col items-center justify-center rounded-2xl border border-white/10 px-4 py-6 text-center">
                 <CountUp
                   value={st.value}
-                  className="font-display text-2xl font-bold text-spectrum md:text-3xl"
+                  className="font-display text-3xl font-bold text-spectrum md:text-5xl"
                 />
-                <p className="mt-1.5 text-xs leading-tight text-foreground/55 md:text-sm">
+                <p className="mt-2 text-balance text-base leading-snug text-foreground/65 md:text-lg">
                   {st.label}
                 </p>
               </div>
@@ -263,14 +263,14 @@ function ProblemeMission({ s, t, P, locale }: Ctx) {
 function Demande({ s, t }: Ctx) {
   return (
     <section className="relative px-4 py-20 md:py-28">
-      <div className="mx-auto max-w-5xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mx-auto max-w-4xl text-center">
           <span className={eyebrowClass}>{t.demande}</span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+          <h2 className="mt-3 text-balance font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
             {t.demandeTitre[0]}{" "}
             <span className="text-spectrum">{t.demandeTitre[1]}</span>
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-foreground/65 md:text-lg">
+          <p className="mt-6 text-lg leading-relaxed text-foreground/70 md:text-xl">
             {s.demande.intro}
           </p>
         </Reveal>
@@ -279,12 +279,12 @@ function Demande({ s, t }: Ctx) {
           {s.demande.requetes.map((r, i) => (
             <Reveal key={r.mot} delay={(i % 3) * 0.06} className="h-full">
               <div className="glass flex h-full items-center justify-between gap-4 rounded-2xl border border-white/10 px-5 py-4">
-                <span className="text-base text-foreground/80">« {r.mot} »</span>
+                <span className="text-lg text-foreground/80 md:text-xl">« {r.mot} »</span>
                 <span className="whitespace-nowrap text-right">
-                  <span className="font-display text-xl font-bold text-spectrum">
+                  <span className="font-display text-2xl font-bold text-spectrum md:text-3xl">
                     {r.volume.toLocaleString(t.nombre)}
                   </span>
-                  <span className="block text-xs text-foreground/45">
+                  <span className="block text-sm text-foreground/55">
                     {t.recherches}
                   </span>
                 </span>
@@ -292,7 +292,7 @@ function Demande({ s, t }: Ctx) {
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs text-foreground/40">
+        <p className="mt-6 text-center text-sm text-foreground/50">
           {s.demande.source ?? t.source}
         </p>
       </div>
@@ -304,9 +304,9 @@ function Publics({ s, t }: Ctx) {
   return (
     <section className="relative px-4 py-20 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-4xl text-center">
           <span className={eyebrowClass}>{t.publics}</span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+          <h2 className="mt-3 text-balance font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
             {t.publicsTitre[0]}{" "}
             <span className="text-spectrum">{t.publicsTitre[1]}</span>
           </h2>
@@ -314,16 +314,16 @@ function Publics({ s, t }: Ctx) {
 
         <div
           className={`mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 ${
-            s.publics.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+            s.publics.length === 4 ? "" : "lg:grid-cols-3"
           }`}
         >
           {s.publics.map((p, i) => (
             <Reveal key={p.titre} delay={i * 0.06} className="h-full">
               <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-ink-soft/60 p-6">
-                <h3 className="font-display text-xl font-bold text-foreground">
+                <h3 className="font-display text-2xl font-bold text-foreground md:text-3xl">
                   {p.titre}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/60">
+                <p className="mt-3 text-base leading-relaxed text-foreground/70 md:text-lg">
                   {p.texte}
                 </p>
               </div>
@@ -346,14 +346,14 @@ function Outils({
 
   return (
     <section className="relative px-4 py-16 md:py-20">
-      <div className="mx-auto max-w-5xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mx-auto max-w-4xl text-center">
           <span className={eyebrowClass}>{t.logiciel}</span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+          <h2 className="mt-3 text-balance font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
             {t.logicielTitre[0]}{" "}
             <span className="text-spectrum">{t.logicielTitre[1]}</span>
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-foreground/65 md:text-lg">
+          <p className="mt-5 text-lg leading-relaxed text-foreground/70 md:text-xl">
             {t.logicielTexte}
           </p>
         </Reveal>
@@ -362,13 +362,13 @@ function Outils({
           {outils.map((o) => (
             <Reveal key={o.slug} className="h-full">
               <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-ink-soft/60 p-6">
-                <h3 className="font-display text-xl font-bold text-foreground">
+                <h3 className="font-display text-2xl font-bold text-foreground md:text-3xl">
                   {o.nom}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground/60">
+                <p className="mt-2 flex-1 text-base leading-relaxed text-foreground/70 md:text-lg">
                   {o.pourQuiCourt}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base md:text-lg">
                   <Link
                     href={lien(locale, `/logiciel-gestion-parc-de-loisirs/${o.slug}`)}
                     className="text-pink underline decoration-pink/40 underline-offset-4 transition-colors hover:decoration-pink"
@@ -399,10 +399,10 @@ function Outils({
 function Services({ t, P }: Ctx) {
   return (
     <section id="services" className="relative px-4 py-16 md:py-20">
-      <div className="mx-auto max-w-5xl">
-        <Reveal className="mx-auto max-w-2xl text-center">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mx-auto max-w-4xl text-center">
           <span className={eyebrowClass}>{t.services}</span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+          <h2 className="mt-3 text-balance font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
             {t.servicesTitre[0]}{" "}
             <span className="text-spectrum">{t.servicesTitre[1]}</span>
           </h2>
@@ -411,14 +411,14 @@ function Services({ t, P }: Ctx) {
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {P.services.map((sv, i) => (
             <Reveal key={sv.title} delay={(i % 3) * 0.05}>
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-soft/60 p-3 md:p-4">
+              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-soft/60 p-3 md:gap-4 md:p-6">
                 <NeonIcon
                   src={`/canva/icons/${sv.icon}.png`}
                   width={96}
                   height={96}
-                  className="h-10 w-10 flex-none object-contain md:h-12 md:w-12"
+                  className="h-10 w-10 flex-none object-contain md:h-16 md:w-16"
                 />
-                <span className="font-display text-base font-bold text-foreground md:text-lg">
+                <span className="font-display text-base font-bold text-foreground md:text-2xl">
                   {sv.title}
                 </span>
               </div>
@@ -433,18 +433,18 @@ function Services({ t, P }: Ctx) {
 function SaisonCta({ s, t, P, locale }: Ctx) {
   return (
     <section className="relative px-4 py-20 md:py-28">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-pink/30 bg-ink-soft/80 px-6 py-14 text-center neon-ring md:px-12 md:py-20">
             <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
             <span className={`relative ${eyebrowClass}`}>{t.saison}</span>
-            <p className="relative mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground/70 md:text-lg">
+            <p className="relative mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-foreground/70 md:text-xl">
               {s.saison}
             </p>
-            <h2 className="relative mt-10 font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
+            <h2 className="relative mt-10 text-balance font-display text-4xl font-bold tracking-tight text-foreground md:text-6xl">
               {P.finalCta.title}
             </h2>
-            <p className="relative mx-auto mt-4 max-w-md text-foreground/60">
+            <p className="relative mx-auto mt-4 max-w-xl text-lg text-foreground/70 md:text-xl">
               {t.remplir(s.votre)}
             </p>
             <div className="relative mt-8 flex justify-center">
@@ -471,14 +471,14 @@ function AutresSecteurs({
     <section className="relative px-4 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <Reveal className="text-center">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl">
             {t.aussi}
           </h2>
         </Reveal>
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           {familles.map((f) => (
             <div key={f.famille}>
-              <p className="text-sm uppercase tracking-[0.15em] text-pink/80">
+              <p className="text-base uppercase tracking-[0.15em] text-pink/80">
                 {f.label}
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -488,7 +488,7 @@ function AutresSecteurs({
                     <li key={o.slug}>
                       <Link
                         href={lien(locale, cheminSecteur(o.slug))}
-                        className="inline-block rounded-full border border-white/10 px-3 py-1 text-sm text-foreground/65 transition-colors hover:border-pink/50 hover:text-pink"
+                        className="inline-block rounded-full border border-white/10 px-4 py-1.5 text-base text-foreground/70 transition-colors hover:border-pink/50 hover:text-pink"
                       >
                         {o.nom}
                       </Link>
@@ -498,7 +498,7 @@ function AutresSecteurs({
                   <li>
                     <Link
                       href={lien(locale, PARC_HREF)}
-                      className="inline-block rounded-full border border-white/10 px-3 py-1 text-sm text-foreground/65 transition-colors hover:border-pink/50 hover:text-pink"
+                      className="inline-block rounded-full border border-white/10 px-4 py-1.5 text-base text-foreground/70 transition-colors hover:border-pink/50 hover:text-pink"
                     >
                       {t.parcs}
                     </Link>

@@ -24,8 +24,8 @@ export const PARC_ES: ParcContenu = {
       "Hemos desarrollado un método único, llave en mano, replicable y medible, para maximizar la ocupación de tu parque.",
   },
   stats: [
-    { value: "+20 parques", label: "Acompañados con éxito" },
-    { value: "+5 años", label: "de experiencia con parques" },
+    { value: "+20 empresas", label: "de ocio acompañadas con éxito" },
+    { value: "+5 años", label: "de experiencia en el ocio" },
     { value: "1 método", label: "Escalable y replicable" },
   ],
   mission: {
@@ -112,7 +112,7 @@ export const PARC_ES: ParcContenu = {
     },
     {
       q: "¿Por qué elegirnos?",
-      a: "Ya acompañamos a más de 20 parques de ocio en Francia y conocemos a fondo sus retos. De la publicidad a los datos, de la creación de contenidos a la influencia, dominamos todas las palancas de crecimiento. Nuestra misión: aumentar tu visibilidad, atraer más visitantes y disparar tu facturación.",
+      a: "Ya acompañamos a más de 20 empresas de ocio en Francia y conocemos a fondo sus retos. De la publicidad a los datos, de la creación de contenidos a la influencia, dominamos todas las palancas de crecimiento. Nuestra misión: aumentar tu visibilidad, atraer más visitantes y disparar tu facturación.",
     },
     {
       q: "¿Qué pasa durante la auditoría gratuita?",

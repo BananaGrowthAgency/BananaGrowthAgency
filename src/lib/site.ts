@@ -412,8 +412,8 @@ export const PARC = {
       "Nous avons développé une méthode unique, clés en main, réplicable et mesurable, pour maximiser le taux de remplissage de votre parc.",
   },
   stats: [
-    { value: "+20 parcs", label: "Accompagnés avec succès" },
-    { value: "+5 ans", label: "d'expérience avec les parcs" },
+    { value: "+20 acteurs", label: "du loisir accompagnés avec succès" },
+    { value: "+5 ans", label: "d'expérience dans le loisir" },
     { value: "1 méthode", label: "Scalable et réplicable" },
   ],
   mission: {
@@ -536,7 +536,7 @@ export const PARC = {
     },
     {
       q: "Pourquoi vous choisir ?",
-      a: "Nous accompagnons déjà +20 parcs de loisirs en France et connaissons parfaitement leurs enjeux. De la publicité à la data, de la création de contenus à l'influence, nous maîtrisons tous les leviers de croissance. Notre mission : augmenter votre visibilité, attirer plus de visiteurs et booster votre chiffre d'affaires.",
+      a: "Nous accompagnons déjà +20 acteurs du loisir en France et connaissons parfaitement leurs enjeux. De la publicité à la data, de la création de contenus à l'influence, nous maîtrisons tous les leviers de croissance. Notre mission : augmenter votre visibilité, attirer plus de visiteurs et booster votre chiffre d'affaires.",
     },
     {
       q: "Que se passe-t-il pendant l'audit offert ?",
